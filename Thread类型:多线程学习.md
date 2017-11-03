@@ -1,0 +1,78 @@
+## 本篇笔记用于学习多线程
+# 理解:简单输出栗子
+    import java.util.*;
+
+    public class Main
+    {
+	    public static void main(String[] args)
+	    {
+		    System.out.println("这里是main()方法");
+		    XThread xthread=new XThread();
+		    //通过覆盖父类Thread中run()方法添加线程
+		    xthread.start();
+		    Thread ythread=new Thread(new ImpRunnable());
+		    //构造方法二:通过为Thread类型中target赋值添加线程
+		    ythread.start();
+	    }
+    }
+    class XThread extends Thread
+    {
+	    public void run()
+	    {
+		    System.out.println("这是第二条线程");
+	    }
+    }
+    class ImpRunnable implements Runnable{
+	    public void run(){
+		    System.out.println("这是第三条线程");
+	    }
+    }
+
+java平台的线程控制被封装在Thread类型里。
+第一条线程是主线程
+第二条线程，子类XThread通过继承Thread并覆盖其方法，创建出新线程。当子类实例调用start()方法时，自定义的新线程被启动。
+第三条线程，Thread类型中决定start()运行哪条线程的是其成员属性target,实现接口Runnable.它通过构造方法直接传递引用。因此此处Thread对象参数为Runnable实例，且在其run方法添加新线程
+
+### 当然，也可以给线程起名字
+
+
+    public class Main
+    {
+	    public static void main(String[] args)
+	    {
+		    XThread xthread=new XThread("第一副线程");
+		    
+		    xthread.start();
+			
+			Runnable ImpRunnable=new Runnable(){
+				public void run(){
+					new PrintCurrentName().printCurrentName();
+				}
+			};//此处创建了匿名类，实现接口
+		    Thread ythread=new Thread(ImpRunnable,"第二副线程");
+            
+		    ythread.start();
+			System.out.println("这里是main()方法\n线程"+Thread.currentThread().getName());
+			//各个线程之间互不影响
+			
+	    }
+    }
+    class XThread extends Thread
+    {
+		public XThread(){super();}//调用父类相应的构造方法
+		public XThread(String name){
+			super(name);
+		}
+	    public void run()
+	    {
+		    System.out.println("当前线程名称为:"+this.getName());
+	    }
+    }
+	class PrintCurrentName{
+		public void printCurrentName(){
+		 System.out.println("当前线程名称为:"+Thread.currentThread().getName());
+			//Thread类的静态方法currentThread()返回“执行当前代码的线程的引用”
+		}
+	}
+
+Thread 类构造方法参数可以为(String name)或者(Runnable ImpRunnable,String name)
