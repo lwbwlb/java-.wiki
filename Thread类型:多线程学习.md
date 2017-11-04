@@ -1,7 +1,7 @@
 ## 本篇笔记用于学习多线程
 1. 理解:简单输出栗子
+   
     import java.util.*;
-
     public class Main
     {
 	    public static void main(String[] args)
