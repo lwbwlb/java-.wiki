@@ -1,5 +1,5 @@
 ## 本篇笔记用于学习多线程
-# 理解:简单输出栗子
+1. 理解:简单输出栗子
     import java.util.*;
 
     public class Main
@@ -33,7 +33,7 @@ java平台的线程控制被封装在Thread类型里。
 第二条线程，子类XThread通过继承Thread并覆盖其方法，创建出新线程。当子类实例调用start()方法时，自定义的新线程被启动。
 第三条线程，Thread类型中决定start()运行哪条线程的是其成员属性target,实现接口Runnable.它通过构造方法直接传递引用。因此此处Thread对象参数为Runnable实例，且在其run方法添加新线程
 
-### 当然，也可以给线程起名字
+2. 当然，也可以给线程起名字
 
 
     public class Main
@@ -75,4 +75,34 @@ java平台的线程控制被封装在Thread类型里。
 		}
 	}
 
-Thread 类构造方法参数可以为(String name)或者(Runnable ImpRunnable,String name)
+### Thread 类构造方法参数可以为(String name)或者(Runnable ImpRunnable,String name)
+
+3.让当前线程(Thread.currentThread())挂起
+
+    public class Main {
+	    public static void main(String[] args){
+			Runnable runn=new Runnable(){
+				public void run(){
+					new Multiplication().giveMulti();
+				}
+			};
+			Thread xTh=new Thread (runn,"乘数运算线程");
+			xTh.start();
+		    
+	    } 
+    }
+	class Multiplication{
+		public void giveMulti(){
+		int a = (int) (10 * Math.random());	// 生成一个0～100的随机数
+		int b = (int) (10 * Math.random());	// 生成另一个0～100的随机数
+		System.out.println("请在3秒钟内计算出下面两个整数的乘积：" + a + "x" + b);
+		// 输出两个随机数
+		try {
+			Thread.sleep(3000);					// （1）让线程挂起3秒钟
+			} catch (InterruptedException e) {		// sleep()方法可能抛出InterruptedException异常
+			System.out.println("对不起，程序运行出错，错误信息为：" + e.getMessage());
+			return;								// 程序出错，不再向下执行
+		}
+			System.out.println(a + "x" + b + "的运算结果是" + a*b);
+		
+	}}
