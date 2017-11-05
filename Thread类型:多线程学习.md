@@ -106,3 +106,49 @@ java平台的线程控制被封装在Thread类型里。
 			System.out.println(a + "x" + b + "的运算结果是" + a*b);
 		
 	}}
+
+4.多线程的管理，通过synchronized修饰符控制
+
+    public class Main
+    {
+	    public static void main(String[] args)
+	    {
+	    	Toilet t=new Toilet("Man's Toilet");
+	    	XThread x=new XThread("David",2,t);  //每个人拥有一条线程
+	    	XThread y=new XThread("Alex",2,t);
+		    x.start();
+		    y.start();
+	    }
+    }
+    class Toilet{
+	    private String name;
+	    public Toilet(String x){name=x;}
+	    public String getName(){
+	     	return name;
+	    }
+	    public synchronized void useToilet(int i){  //synchronized同步，用以控制方法一次仅允许一个线程进入
+	     	System.out.println(Thread.currentThread().getName()+"开始使用"+getName());
+	    	int time=i*1000;
+	    	try{
+
+	    		Thread.sleep(time);
+		    }catch(InterruptedException In){
+		    	System.out.println("不小心掉坑里了");
+	    	}
+	    	System.out.println(Thread.currentThread().getName()+"使用完毕");
+	    }  
+    }
+    class XThread extends Thread{
+	    int minutes;
+	    Toilet toilet;
+	    public XThread(String name,int minutes,Toilet t){
+	    	super(name);
+	    	this.minutes=minutes;
+	    	this.toilet=t;
+	    }
+	    public void run()
+	    {
+	    	System.out.println(Thread.currentThread().getName()+"申请使用"+toilet.getName());
+	    	toilet.useToilet(minutes);
+	    }
+     }
