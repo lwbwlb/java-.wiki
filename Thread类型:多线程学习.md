@@ -152,3 +152,59 @@ java平台的线程控制被封装在Thread类型里。
 	    	toilet.useToilet(minutes);
 	    }
      }
+
+5.下面是wait()方法和notify()方法的使用，常可用来处理某些条件下的线程挂起
+
+
+    public class Main
+    {
+	    public static void main(String[] args)
+	    {
+		    UseWait waitRef=new UseWait();
+		    WaitThread w=new WaitThread(waitRef,"A——等待线程");
+		    NotifyThread n=new NotifyThread(waitRef,"B——唤醒线程");
+		    w.start();
+		    n.start();
+	    }
+    }
+    class UseWait{}
+    class WaitThread extends Thread{
+	    private UseWait waitRef;
+	    public WaitThread(UseWait waitRef,String name){
+		    super(name);
+		    this.waitRef=waitRef;
+	    }
+	    public void run(){
+		    try{
+			    System.out.println(getName()+"即将等待……");
+			    synchronized(waitRef){
+			    	waitRef.wait();
+			    }
+		    }
+		    catch(InterruptedException e){}
+		    System.out.println(getName()+"已经被唤醒");
+	     }
+    }
+
+    class NotifyThread extends Thread{
+	    private UseWait notifyRef;
+	    public NotifyThread(UseWait notifyRef,String name){
+	    	super(name);
+		    this.notifyRef=notifyRef;
+	    }
+	
+		public void run(){
+		    try{
+			    System.out.println(getName()+"即将sleep一秒");
+			    Thread.sleep(1000);
+			    System.out.println(getName()+"sleep完毕");
+		    }
+		    catch(InterruptedException e){}
+		    System.out.println(getName()+"即将唤醒");
+		    synchronized(notifyRef){
+			    notifyRef.notify();
+		    }
+		    System.out.println(getName()+"唤醒完毕");
+	    }
+    }
+
