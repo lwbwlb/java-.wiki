@@ -1,4 +1,60 @@
-1.
+1.equals()方法和hashCode()方法
+
+    import java.util.*;
+    public class Main
+    {
+	    public static void main(String[] args)
+	    {
+        Student st1=new Student("张三", 55);
+		Student st2=new Student("李四", 55);
+		Student st3=new Student("张三", 55);
+		System.out.println("st1与st2相等:" + st1.equals(st2));
+		System.out.println("st1与st3相等:" + st1.equals(st3));
+		System.out.println("三个学生的hashCode:" + st1.hashCode() + "\t" + st2.hashCode() + "\t" + st3.hashCode());
+	    }
+		}
+
+    class Student
+	{								// 类名
+	private String name;							// 姓名
+	private int number;								// 编号
+	public Student(String name, int number)
+	{		// 构造方法
+		this.name = name;
+		this.number = number;
+	}
+	public String getName()
+	{
+		return name;
+	}
+
+	public int getNumber()
+	{
+		return number;
+	}
+	// 此处省略对于属性name和number的get 和 set方法
+
+	public boolean equals(Object objStu)
+	{		// 覆盖Object类的equals()
+		// 方法
+		if (!(objStu instanceof Student))
+		{	// 首先判断对方是不是Student
+			// 类的对象
+			return false;						// 不是则直接判定两个对象不等
+		}
+		Student other = (Student) objStu;		// 强制类型转换为Student
+		// 比较两者的name属性和number属性是否都相等，是则返回true，否则返回false
+		return (name.equals(other.name)) && (number == other.number);
+	}
+	public int hashCode()
+	{
+		final int prime = 31;					// 使用素数生成其hashCode
+		int result = 1;
+		result = prime * result + ((name == null) ? 0 : name.hashCode());
+		result = prime * result + number;
+		return result;
+	}
+	}
 
 ### 下面学习集合框架类，用以制造 引用 的集合
 2.通过ArrayList学习接口List
