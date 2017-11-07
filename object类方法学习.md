@@ -1,4 +1,5 @@
 1.equals()方法和hashCode()方法
+——制造两个对象相等的场景
 
     import java.util.*;
     public class Main
@@ -57,7 +58,7 @@
 	}
 
 ### 下面学习集合框架类，用以制造 引用 的集合
-2.通过ArrayList学习接口List
+2.把一切类型引用装进集合——通过ArrayList学习接口List
 
     import java.util.List;
     import java.util.ArrayList;//使用LinkedList也可以实现List接口
@@ -89,9 +90,9 @@
 
     }
 
-3.通过HashSet使用Set接口
+3.数学集合的写实——通过HashSet使用Set接口
 
-    import java.util.Set;//Set类中元素不重复
+    import java.util.Set;//Set类中元素不重复，无序
     import java.util.HashSet;
     public class Main
     { 
@@ -128,7 +129,7 @@
 
     }
 
-4.练习泛型的使用，将引用类型作为参数传递，无需进行强制转换
+4.无需进行强制转换——练习泛型的使用，将引用类型作为参数传递
 
 
 
@@ -153,3 +154,36 @@
 		System.out.println();
 	}
     }
+
+5.找出含有同值的对象——通过HashMap学习使用Map接口
+	
+	import java.util.*;
+    public class Main
+    {
+	    public static void main(String[] args)
+	    {
+        Student st1=new Student("张三", 55);
+		Student st2=new Student("李四", 55);
+		Map<String,Student> Students=new HashMap<String,Student>();//<键,值>
+		Students.put(st1.getName(),st1);
+		Students.put(st2.getName(),st2);
+		Student st3=Students.get("张三");
+		System.out.println("姓名为"+st3.getName()+";成绩为"+st3.getNumber());
+		}
+	static class Student{								// 类名
+		private String name;							// 姓名
+		private int number;								// 编号
+		public Student(String name, int number){		// 构造方法
+			this.name = name;
+			this.number = number;
+		}
+		public String getName(){
+			return name;
+		}
+		public int getNumber(){
+			return number;
+		}
+	}
+	}
+
+    
