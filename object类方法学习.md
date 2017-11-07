@@ -1,6 +1,6 @@
 1.
 
-### 下面学习集合框架类
+### 下面学习集合框架类，用以制造 引用 的集合
 2.通过ArrayList学习接口List
 
     import java.util.List;
@@ -70,4 +70,30 @@
 		System.out.println();
 	    }
 
+    }
+
+4.练习泛型的使用，将引用类型作为参数传递，无需进行强制转换
+
+
+
+    import java.util.*;
+    public class Main
+    {   
+	public static class X{static  Random R=new Random(10);int x=R.nextInt(100);}
+	public static void main(String[] args)
+	{	
+		List<X> list=new ArrayList<X>(); //只接受类型为X的引用
+		list.add(new X());
+		list.add(new X());printList(list);
+		//! String s="abc";  list.add(s);
+	}
+	public static void printList(List<X> list){//只接受类型为X的引用
+		int size=list.size();
+		System.out.println("List长度为:"+size);
+		for (int i=0;i<size;i++){
+			int x=(list.get(i)).x; //无需进行类型转换可直接调用相应对象
+			System.out.print(x+" \t");
+		}
+		System.out.println();
+	}
     }
