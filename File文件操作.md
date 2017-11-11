@@ -1,9 +1,9 @@
 1.创建文件(夹)
 
-import java.io.File;								// 引入使用的类
-import java.io.IOException;
+    import java.io.File;								// 引入使用的类
+    import java.io.IOException;
 
-public class Main {
+    public class Main {
 	public static void main(String [] Args){
 		String path=File.separator + "storage" + File.
 			separator + "emulated"+File.separator + "0" + File.
