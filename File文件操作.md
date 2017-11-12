@@ -69,3 +69,64 @@
 		}
 	  }
     }
+
+2.写入和读出文件
+
+    import java.io.*;
+	public class Main
+    {
+	    public static void main(String[] args)
+	    {
+			String path=File.separator + "storage" + File.
+				separator + "emulated"+File.separator + "0" + File.
+				separator + "JAVA"+File.separator + "WriteIn.txt";
+			File file=new File(path);
+			if(file.exists()&&file.isFile()){
+				System.out.println("文件已存在");
+			}
+			else{
+				try{
+					file.createNewFile();
+					System.out.println("新建文件成功");
+				}catch(IOException i){
+					System.out.println("新建文件出错"+i.getMessage());
+					return;
+				}
+			}    //创建文件完毕
+			writeOut(file);
+			readIn(file);
+			
+		}
+	    public static void writeOut(File file){
+			try{
+			    PrintWriter pW=new PrintWriter(file);
+				pW.write("双11\ttmtmtm\n双11\tjdjdjd");
+				System.out.println("信息写入成功");
+				pW.close();//文件及时关闭
+			}catch(FileNotFoundException f){
+				System.out.println("文件未找到"+f.getMessage());
+				return;
+			}  //文件写入完毕
+		}
+		public static void readIn(File file){
+			System.out.println("下面开始读取数据:");
+			try{
+				FileReader fR=new FileReader(file);
+				BufferedReader bR=new BufferedReader(fR);
+				String str=null;
+				while((str=bR.readLine())!=null){
+					System.out.println(str);
+				}
+				bR.close();
+				fR.close();		//文件及时关闭
+			}catch(FileNotFoundException f){
+				System.out.println("文件未找到"+f.getMessage());
+				return;
+			}catch(IOException i){
+				System.out.println("读取错误");
+				i.printStackTrace();
+				return;
+			}//文件读取完毕
+			
+		}
+    }
