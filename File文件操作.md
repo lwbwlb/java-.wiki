@@ -156,7 +156,13 @@
 			i.printStackTrace();return;
 		}
 	}
-         	   //利用FileOutputStream输出到文件
+         	
+    }
+
+3.直接使用输入输出流(接续2.)
+
+           //利用FileOutputStream写入文件
+           
 	   public static void streamWrite(File file,String str){
 		   byte[] strByte=str.getBytes();
 		   try{
@@ -188,4 +194,3 @@
 			  i.printStackTrace();return;
 		  }
 	   }
-    }
