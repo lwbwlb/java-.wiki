@@ -95,7 +95,10 @@
 		}    //创建文件完毕
 		//writeOut(file);
 		//readIn(file);
-		readAndWrite(file);
+		//readAndWrite(file);
+                // streamWrite(file,str);
+		   streamRead(file);
+		  
 
 	}
         public static void writeOut(File file){
@@ -153,4 +156,36 @@
 			i.printStackTrace();return;
 		}
 	}
+         	   //利用FileOutputStream输出到文件
+	   public static void streamWrite(File file,String str){
+		   byte[] strByte=str.getBytes();
+		   try{
+		       FileOutputStream fOS=new FileOutputStream(file);
+			   fOS.write(strByte);
+			   fOS.close();
+			   System.out.println("文件已写入");
+		   }catch(IOException i){
+			   i.printStackTrace();return;
+		   }
+	   }
+	   //利用FileInputStream读取文件
+	   public static void streamRead(File file){
+		  byte[] strByte=new byte[1024];  
+		  StringBuffer strB=new StringBuffer();
+		  int len;
+		  try{	  
+		      FileInputStream fIS=new FileInputStream(file);
+			  while((len=fIS.read(strByte))!=-1){  //len值记录数组长度，结束时返回-1
+				  String s=new String(strByte,0,len);
+			      strB.append(s);		  
+			  }
+			  String str=strB.toString();
+			  System.out.println("文件中内容为:\n"+str);
+			  
+		  }catch(FileNotFoundException f){
+			  f.printStackTrace();return;
+		  }catch(IOException i){
+			  i.printStackTrace();return;
+		  }
+	   }
     }
