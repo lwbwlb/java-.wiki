@@ -194,3 +194,20 @@
 			  i.printStackTrace();return;
 		  }
 	   }
+           //复制源文件中的内容至目标文件
+           public static void copyFile(File sourceFile,File targetFile){
+		byte[] strByte=new byte[1024];
+		int len;
+		try{
+			FileInputStream fIS=new FileInputStream(sourceFile);
+			FileOutputStream fOS=new FileOutputStream(targetFile);
+			while((len=fIS.read(strByte))!=-1){
+				fOS.write(strByte);
+			}
+			fIS.close();
+			fOS.close();
+			System.out.println("文件写入完毕");
+		}catch(IOException i){
+			i.printStackTrace();return;
+		}
+	    }
